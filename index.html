@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aotearoa Urban Mine Register</title>
+<meta name="description" content="A proposal to reclassify New Zealand's hoarded household electronics as a certified mineral reserve under a JORC-derived code.">
+<meta property="og:title" content="Aotearoa Urban Mine Register">
+<meta property="og:description" content="New Zealand's richest deposit of recoverable electronics sits in household drawers, and its national scheme structurally cannot reach it.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9935;</text></svg>">
+<style>*{margin:0;padding:0}</style>
+
+
+<style>
+  :root {
+    --ground:     #EDEFEE;
+    --surface:    #F6F7F6;
+    --ink:        #1A1F21;
+    --ink-soft:   #4A5457;
+    --ink-mute:   #6E7A78;
+    --rule:       #C9D0CE;
+    --rule-soft:  #DDE2E0;
+    --brass:      #9A6E1E;
+    --brass-bg:   #F2E7CE;
+    --verdigris:  #2F6B60;
+    --verd-bg:    #DCEAE6;
+    --alarm:      #9B3B2E;
+
+    --serif: "Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:    #14181A;
+      --surface:   #1B2124;
+      --ink:       #DDE3E1;
+      --ink-soft:  #A9B4B2;
+      --ink-mute:  #7C8886;
+      --rule:      #2E3639;
+      --rule-soft: #242B2E;
+      --brass:     #D6A550;
+      --brass-bg:  #302716;
+      --verdigris: #63B5A4;
+      --verd-bg:   #14302C;
+      --alarm:     #D97D6B;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:    #14181A;
+    --surface:   #1B2124;
+    --ink:       #DDE3E1;
+    --ink-soft:  #A9B4B2;
+    --ink-mute:  #7C8886;
+    --rule:      #2E3639;
+    --rule-soft: #242B2E;
+    --brass:     #D6A550;
+    --brass-bg:  #302716;
+    --verdigris: #63B5A4;
+    --verd-bg:   #14302C;
+    --alarm:     #D97D6B;
+  }
+
+  :root[data-theme="light"] {
+    --ground:    #EDEFEE;
+    --surface:   #F6F7F6;
+    --ink:       #1A1F21;
+    --ink-soft:  #4A5457;
+    --ink-mute:  #6E7A78;
+    --rule:      #C9D0CE;
+    --rule-soft: #DDE2E0;
+    --brass:     #9A6E1E;
+    --brass-bg:  #F2E7CE;
+    --verdigris: #2F6B60;
+    --verd-bg:   #DCEAE6;
+    --alarm:     #9B3B2E;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px 96px;
+  }
+
+  .col {
+    max-width: 68ch;
+  }
+
+  /* ---------- typography ---------- */
+
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  h1 { font-size: clamp(2.4rem, 5.5vw, 3.9rem); line-height: 1.04; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.15; }
+  h3 { font-size: 1.22rem; line-height: 1.3; }
+
+  p { margin: 0; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+  }
+
+  strong { font-weight: 650; color: var(--ink); }
+  em { font-style: italic; }
+
+  a {
+    color: var(--verdigris);
+    text-underline-offset: 3px;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--verdigris);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- structure ---------- */
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 64px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  section:first-of-type { border-top: none; }
+
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    padding: 72px 0 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .strata {
+    display: flex;
+    height: 9px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .strata i { display: block; height: 100%; }
+
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2.2vw, 1.42rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 60ch;
+  }
+
+  .byline {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ---------- stat row ---------- */
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 12px;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat b {
+    font-family: var(--serif);
+    font-size: 2.1rem;
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .u { font-size: 1.1rem; color: var(--ink-soft); }
+  .stat span {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-mute);
+    line-height: 1.45;
+  }
+
+  /* ---------- callout ---------- */
+
+  .callout {
+    border-left: 3px solid var(--brass);
+    background: var(--surface);
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .callout.verd { border-left-color: var(--verdigris); }
+
+  .summary ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: s;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .summary li {
+    counter-increment: s;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .summary li::before {
+    content: counter(s, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--brass);
+    padding-top: 5px;
+    letter-spacing: 0.08em;
+  }
+
+  .finding {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  /* ---------- tables ---------- */
+
+  .scroller {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+
+  thead th {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  td.n, th.n {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tr.total td {
+    background: var(--brass-bg);
+    font-weight: 650;
+    border-top: 1px solid var(--brass);
+  }
+
+  td .src { color: var(--ink-mute); font-size: 0.82rem; }
+
+  /* ---------- assay sheet ---------- */
+
+  .assay {
+    border: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .assay-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .assay-head b {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .assay-head span {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--ink-mute);
+  }
+
+  /* ---------- ratio bars ---------- */
+
+  .ratios { display: flex; flex-direction: column; gap: 30px; }
+
+  .ratio { display: flex; flex-direction: column; gap: 11px; }
+
+  .ratio-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .ratio-title h3 { font-size: 1.05rem; }
+  .ratio-title .mult {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--brass);
+    white-space: nowrap;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 190px) 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .bar-row + .bar-row { margin-top: 8px; }
+
+  .bar-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    line-height: 1.35;
+  }
+
+  .bar-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .bar {
+    height: 15px;
+    min-width: 2px;
+    border-radius: 1px;
+  }
+  .bar.hi { background: var(--verdigris); }
+  .bar.lo { background: var(--brass); }
+  .bar-val {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* ---------- diagram ---------- */
+
+  .diagram-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    padding: 8px;
+  }
+  .diagram-wrap svg { display: block; min-width: 900px; width: 100%; height: auto; }
+
+  .d-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .d-body  { font-family: system-ui, sans-serif; font-size: 12.5px; }
+  .d-num   { font-family: var(--mono); font-size: 11px; }
+
+  .caption {
+    font-size: 0.85rem;
+    color: var(--ink-mute);
+    max-width: 70ch;
+  }
+
+  /* ---------- cards ---------- */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .card {
+    background: var(--surface);
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .card .idx {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+  }
+  .card p { font-size: 0.93rem; color: var(--ink-soft); }
+
+  /* ---------- risk list ---------- */
+
+  .risks { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .risk { background: var(--surface); padding: 18px 22px; display: flex; flex-direction: column; gap: 5px; }
+  .risk b { font-size: 0.95rem; }
+  .risk p { font-size: 0.9rem; color: var(--ink-soft); }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 30px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  footer p { font-size: 0.85rem; color: var(--ink-mute); max-width: 74ch; }
+
+  ol.refs {
+    margin: 0;
+    padding-left: 1.3em;
+    font-size: 0.82rem;
+    color: var(--ink-mute);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px 72px; }
+    .bar-row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="strata" aria-hidden="true">
+      <i style="flex:5;  background:var(--rule)"></i>
+      <i style="flex:2;  background:var(--brass)"></i>
+      <i style="flex:9;  background:var(--rule)"></i>
+      <i style="flex:1;  background:var(--verdigris)"></i>
+      <i style="flex:4;  background:var(--rule)"></i>
+      <i style="flex:14; background:var(--ink-mute)"></i>
+      <i style="flex:3;  background:var(--brass)"></i>
+      <i style="flex:7;  background:var(--rule)"></i>
+    </div>
+
+    <p class="eyebrow">Resource Renewal Initiative 2026 &nbsp;·&nbsp; Proposal</p>
+
+    <h1>Aotearoa<br>Urban Mine Register</h1>
+
+    <p class="lede">
+      New Zealand's richest deposit of recoverable electronic material is not in
+      its landfills. It is in household drawers — and the national scheme
+      designed to recover it structurally cannot reach it. This proposal
+      reclassifies that stock as a certified mineral reserve.
+    </p>
+
+    <p class="byline">Environmental sustainability · Circular economy · Resource recovery</p>
+
+    <div class="stats">
+      <div class="stat">
+        <b>&lt;2<span class="u">%</span></b>
+        <span>of New Zealand's e-waste is recycled</span>
+      </div>
+      <div class="stat">
+        <b>1</b>
+        <span>OECD country with no regulated e-waste scheme — this one</span>
+      </div>
+      <div class="stat">
+        <b>6<span class="u"> yrs</span></b>
+        <span>since e-waste was declared a priority product. Still not accredited</span>
+      </div>
+      <div class="stat">
+        <b>2.67<span class="u">M</span></b>
+        <span>smartphones estimated to be sitting unused in NZ homes</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">Executive summary</p>
+      <h2>In brief</h2>
+    </div>
+
+    <div class="col summary">
+      <ol>
+        <li>
+          New Zealand recycles <strong>under 2%</strong> of its e-waste and is the
+          only OECD country with no regulated national scheme. A scheme has been
+          designed and awaiting endorsement since 2023.
+        </li>
+        <li>
+          That scheme is funded by a fee on <em>new</em> purchases. It therefore
+          has no claim on, and no funding for, <strong>any device already in a New
+          Zealand home</strong> — which is where the richest material sits.
+        </li>
+        <li>
+          Hoarded handsets alone are an estimated <strong>454 tonnes</strong> at
+          roughly <strong>141 g/t gold</strong> — about 28× typical ore grade, and
+          28% of the total mass New Zealand recycles in a year.
+        </li>
+        <li>
+          We propose certifying that stock under a <strong>JORC-derived
+          code</strong> — the reserve-reporting standard already mandatory in NZX
+          listing rules since 1992 — so it can be financed like any other
+          reserve, and the proceeds used to pay households directly.
+        </li>
+        <li>
+          The recoverable material is worth <strong>US$3.36 per device</strong>.
+          That is too little to move anyone, which is why the redemption price
+          must be split: about <strong>NZ$60 for a working device, NZ$3 for a dead
+          one</strong>. Reuse supports an 18× higher price and avoids 28× more
+          carbon. The household does the sorting because it is paid to.
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">01 — Background &amp; problem</p>
+      <h2>The problem is not intent, and it is not technology</h2>
+    </div>
+
+    <div class="col stack">
+      <p>
+        New Zealand declared electrical and electronic products a priority product
+        under the Waste Minimisation Act in July 2020. TechCollect NZ was funded to
+        design a regulated product stewardship scheme and delivered its final
+        reports in mid-2023. <strong>The design has been finished and waiting for
+        government endorsement for three years, with no start date set.</strong>
+      </p>
+      <p>
+        Meanwhile New Zealand landfills roughly 97,000 tonnes of e-waste a year,
+        exports what little it recovers — 19,000 tonnes in 2020, 98% of it to
+        South Korea — and then buys the refined metal back at a premium. It has no
+        domestic refining capacity, and the Ministry for the Environment
+        identifies a further obstacle in its own work programme: there is no
+        reliable data on the size of the stock.
+      </p>
+    </div>
+
+    <div class="col callout">
+      <p class="eyebrow">The structural blind spot</p>
+      <p class="finding">
+        The designed scheme is funded by a fee paid when you buy a new device. No
+        fee was ever paid on the laptop already in your cupboard.
+      </p>
+      <p style="color:var(--ink-soft); font-size:0.95rem">
+        Every device already in a New Zealand home is permanently outside the
+        mechanism intended to recover it. The scheme has no funds attached to it
+        and no claim over it — on its first day of operation, it is blind to what
+        is probably the country's most valuable recoverable material.
+      </p>
+    </div>
+
+    <div class="col stack">
+      <p>
+        And hoarded devices are not a random slice of the waste stream. They are
+        the richest part of it. Surveys internationally find 76–79% of households
+        keep unused smartphones and more than half keep several; a tonne of
+        end-of-life handsets carries roughly <strong>141 grams of gold</strong>,
+        against typical gold ore at about 5 grams per tonne.
+      </p>
+      <p>
+        Every intervention currently in front of New Zealand policymakers is a
+        <em>collection logistics</em> proposal — more drop-off points, more
+        events, a levy for the trucks. That is the right frame for material
+        already moving. It is the wrong frame for material that is stationary by
+        choice. A 2006 New Zealand survey found 85% of people willing to carry
+        items to a neighbourhood collection point; the recycling rate is still
+        under 2% twenty years later. <strong>A drawer is not an access problem.
+        Stationary material needs a price, not a bin.</strong>
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">02 — Proposed solution</p>
+      <h2>Treat the drawer as a deposit, and use the tools mining already has</h2>
+    </div>
+
+    <p class="col">
+      The JORC Code — the Australasian Code for Reporting of Mineral Resources and
+      Ore Reserves — has been incorporated into <strong>New Zealand Stock Exchange
+      listing rules since 1992</strong>. It is not a metaphor borrowed from another
+      industry. It is an existing standard with existing legal force in New
+      Zealand, and it is the instrument that makes an undeveloped deposit
+      financeable. The proposal applies it to a household device stock.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 1000 372" role="img" aria-label="Four-stage system diagram: measure the household stock, certify it under a JORC-derived code, finance against the certified reserve, and mobilise the stock through differentiated redemption payments that route working devices to reuse and dead devices to material recovery, with revenue from both returning to the fund.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ink-mute)"></path>
+          </marker>
+        </defs>
+
+        <!-- column headers -->
+        <g class="d-label" fill="var(--ink-mute)">
+          <text x="20"  y="18">01 · Measure</text>
+          <text x="265" y="18">02 · Certify</text>
+          <text x="510" y="18">03 · Finance</text>
+          <text x="755" y="18">04 · Mobilise</text>
+        </g>
+        <g stroke="var(--rule)" stroke-width="1">
+          <line x1="20"  y1="28" x2="220" y2="28"></line>
+          <line x1="265" y1="28" x2="465" y2="28"></line>
+          <line x1="510" y1="28" x2="710" y2="28"></line>
+          <line x1="755" y1="28" x2="955" y2="28"></line>
+        </g>
+
+        <!-- MEASURE -->
+        <g fill="var(--ground)" stroke="var(--rule)" stroke-width="1">
+          <rect x="20" y="48"  width="200" height="52" rx="2"></rect>
+          <rect x="20" y="112" width="200" height="52" rx="2"></rect>
+          <rect x="20" y="176" width="200" height="52" rx="2"></rect>
+        </g>
+        <g class="d-body" fill="var(--ink)">
+          <text x="34" y="70">Import &amp; retail</text><text x="34" y="87">sales history</text>
+          <text x="34" y="134">Household</text><text x="34" y="151">survey panel</text>
+          <text x="34" y="198">Device model →</text><text x="34" y="215">material database</text>
+        </g>
+        <rect x="20" y="240" width="200" height="46" rx="2" fill="var(--ground)" stroke="var(--ink-mute)" stroke-width="1.5"></rect>
+        <text class="d-body" x="34" y="261" fill="var(--ink)" font-weight="600">National stock</text>
+        <text class="d-body" x="34" y="277" fill="var(--ink)" font-weight="600">estimate</text>
+
+        <!-- CERTIFY -->
+        <g fill="var(--ground)" stroke="var(--rule)" stroke-width="1">
+          <rect x="265" y="48"  width="200" height="52" rx="2"></rect>
+          <rect x="265" y="112" width="200" height="52" rx="2"></rect>
+        </g>
+        <g class="d-body" fill="var(--ink)">
+          <text x="279" y="70">Urban Resource</text>
+          <text x="279" y="134">Urban Reserve</text>
+        </g>
+        <g class="d-num" fill="var(--ink-mute)">
+          <text x="279" y="88">Inferred → Indicated → Measured</text>
+          <text x="279" y="152">Probable → Proven</text>
+        </g>
+        <rect x="265" y="176" width="200" height="52" rx="2" fill="var(--brass-bg)" stroke="var(--brass)" stroke-width="1.5"></rect>
+        <text class="d-body" x="279" y="198" fill="var(--ink)" font-weight="600">Reserve statement</text>
+        <text class="d-num"  x="279" y="215" fill="var(--ink-soft)">signed by a Competent Person</text>
+
+        <!-- FINANCE -->
+        <g fill="var(--ground)" stroke="var(--rule)" stroke-width="1">
+          <rect x="510" y="48"  width="200" height="52" rx="2"></rect>
+          <rect x="510" y="112" width="200" height="52" rx="2"></rect>
+        </g>
+        <g class="d-body" fill="var(--ink)">
+          <text x="524" y="70">Forward sale of</text><text x="524" y="87">certified tonnage</text>
+          <text x="524" y="134">Debt raised against</text><text x="524" y="151">the reserve</text>
+        </g>
+        <rect x="510" y="176" width="200" height="52" rx="2" fill="var(--ground)" stroke="var(--ink)" stroke-width="2"></rect>
+        <text class="d-body" x="524" y="200" fill="var(--ink)" font-weight="700">Redemption Fund</text>
+        <text class="d-num"  x="524" y="217" fill="var(--ink-soft)">self-capitalising</text>
+
+        <!-- MOBILISE -->
+        <rect x="755" y="48" width="200" height="52" rx="2" fill="var(--ground)" stroke="var(--rule)" stroke-width="1"></rect>
+        <text class="d-body" x="769" y="70" fill="var(--ink)">Device returned —</text>
+        <text class="d-body" x="769" y="87" fill="var(--ink)">does it power on?</text>
+
+        <rect x="755" y="112" width="200" height="60" rx="2" fill="var(--verd-bg)" stroke="var(--verdigris)" stroke-width="1.5"></rect>
+        <text class="d-num"  x="769" y="130" fill="var(--verdigris)" font-weight="700">YES</text>
+        <text class="d-body" x="769" y="148" fill="var(--ink)" font-weight="600">NZ$50–60</text>
+        <text class="d-num"  x="769" y="164" fill="var(--ink-soft)">→ refurbish &amp; resell onshore</text>
+
+        <rect x="755" y="184" width="200" height="60" rx="2" fill="var(--brass-bg)" stroke="var(--brass)" stroke-width="1.5"></rect>
+        <text class="d-num"  x="769" y="202" fill="var(--brass)" font-weight="700">NO</text>
+        <text class="d-body" x="769" y="220" fill="var(--ink)" font-weight="600">NZ$3</text>
+        <text class="d-num"  x="769" y="236" fill="var(--ink-soft)">→ material recovery</text>
+
+        <!-- connectors -->
+        <g stroke="var(--ink-mute)" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+          <line x1="224" y1="138" x2="259" y2="138"></line>
+          <line x1="469" y1="138" x2="504" y2="138"></line>
+          <line x1="714" y1="138" x2="749" y2="138"></line>
+        </g>
+
+        <!-- return arrow -->
+        <path d="M 855 248 L 855 320 L 610 320 L 610 234"
+              stroke="var(--verdigris)" stroke-width="1.5" fill="none"
+              stroke-dasharray="4 4" marker-end="url(#ah)"></path>
+        <text class="d-num" x="622" y="314" fill="var(--verdigris)">revenue from both legs returns to the fund</text>
+
+        <!-- feedback to register -->
+        <path d="M 780 248 L 780 350 L 120 350 L 120 292"
+              stroke="var(--ink-mute)" stroke-width="1" fill="none"
+              stroke-dasharray="3 5" marker-end="url(#ah)"></path>
+        <text class="d-num" x="134" y="344" fill="var(--ink-mute)">returned devices are written back — the reserve estimate improves with use</text>
+      </svg>
+    </div>
+
+    <p class="col caption">
+      The dotted lines are the point. Revenue from both output legs returns to the
+      Redemption Fund, so the scheme is self-sustaining after bootstrap rather
+      than waiting on an appropriation — which is precisely what has stalled the
+      existing design for three years.
+    </p>
+
+    <div class="col stack" style="margin-top:14px">
+      <h3>Why JORC transfers almost without modification</h3>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th>JORC concept</th><th>Urban-mining equivalent</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mineral Resource</strong><br><span class="src">material of intrinsic economic interest, in known quantity and grade</span></td>
+            <td><strong>Urban Resource</strong><br><span class="src">total recoverable material in the national household stock</span></td>
+          </tr>
+          <tr>
+            <td><em>Inferred</em> — estimated from limited sampling</td>
+            <td>Estimated from sales history and composition data alone</td>
+          </tr>
+          <tr>
+            <td><em>Indicated</em> — confidence sufficient for planning</td>
+            <td>Sales history corroborated by a statistically valid household survey</td>
+          </tr>
+          <tr>
+            <td><em>Measured</em> — highest confidence</td>
+            <td>Individually registered devices, model and location confirmed</td>
+          </tr>
+          <tr>
+            <td><strong>Ore Reserve</strong> — the economically mineable part of a Resource</td>
+            <td><strong>Urban Reserve</strong> — the fraction recoverable at a redemption price households will actually accept</td>
+          </tr>
+          <tr>
+            <td><strong>Modifying Factors</strong> — mining, processing, infrastructure, legal</td>
+            <td>Collection logistics, refurbishment capacity, Basel export licensing, price elasticity</td>
+          </tr>
+          <tr>
+            <td><strong>Competent Person</strong> — a named professional who signs and bears responsibility</td>
+            <td>A named, accountable signatory to the reserve statement — accountability voluntary e-waste reporting has never had</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">03 — Worked example</p>
+      <h2>New Zealand's hoarded smartphone stock, assayed</h2>
+      <p class="caption">
+        Every input is stated so the calculation can be checked, disputed or
+        improved. Where New Zealand data does not exist, international figures are
+        used and labelled, and the conservative end of the published range is
+        taken in every case.
+      </p>
+    </div>
+
+    <div class="assay">
+      <div class="assay-head">
+        <b>Assay · Hoarded handset stock</b>
+        <span>Prices as at 3 August 2026 · NZD at 0.60</span>
+      </div>
+      <div class="scroller" style="border:none">
+        <table>
+          <thead>
+            <tr><th class="n">#</th><th>Input</th><th class="n">Value</th><th>Basis</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="n">1</td><td>NZ households</td><td class="n">1,780,527</td><td class="src">2023 Census — conservative, not a 2026 projection</td></tr>
+            <tr><td class="n">2</td><td>Hoarded smartphones per household</td><td class="n">1.5</td><td class="src">Conservative against surveys showing 76–79% hoard ≥1, &gt;50% hoard several</td></tr>
+            <tr><td class="n">3</td><td><strong>Hoarded smartphones</strong></td><td class="n"><strong>2,670,790</strong></td><td class="src">1 × 2</td></tr>
+            <tr><td class="n">4</td><td>Mass per handset</td><td class="n">170 g</td><td class="src">Typical, battery included</td></tr>
+            <tr><td class="n">5</td><td><strong>Total stock mass</strong></td><td class="n"><strong>454 t</strong></td><td class="src">3 × 4</td></tr>
+            <tr><td class="n">6</td><td>Gold grade</td><td class="n">141 g/t</td><td class="src">Conservative published figure; other studies cite up to 340 g/t</td></tr>
+            <tr><td class="n">7</td><td><strong>Contained gold</strong></td><td class="n"><strong>64.0 kg</strong></td><td class="src">5 × 6</td></tr>
+            <tr><td class="n">8</td><td>Gold price</td><td class="n">US$129.83/g</td><td class="src">US$4,038.16/oz, 3 Aug 2026</td></tr>
+            <tr><td class="n">9</td><td>Gold value</td><td class="n">US$8.31 M</td><td class="src">7 × 8</td></tr>
+            <tr><td class="n">10</td><td>Copper fraction</td><td class="n">10%</td><td class="src">Conservative; handsets commonly cited at 10–15%</td></tr>
+            <tr><td class="n">11</td><td>Copper price</td><td class="n">US$14,368/t</td><td class="src">LME, Aug 2026</td></tr>
+            <tr><td class="n">12</td><td>Copper value</td><td class="n">US$0.65 M</td><td class="src">5 × 10 × 11</td></tr>
+            <tr class="total"><td class="n">13</td><td>Total priced material value</td><td class="n">US$8.96 M</td><td class="src">≈ NZ$14.9 M — silver, palladium, cobalt, aluminium and rare earths excluded</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="col stack">
+      <h3>Result A — the stock is large relative to what the country actually recovers</h3>
+      <p>
+        At 454 tonnes, the hoarded handset stock alone is roughly
+        <strong>28% of the total mass New Zealand recycles in an entire year</strong>
+        (~1,600 t) — and it is far richer per tonne than the mixed stream that
+        makes up that 1,600 t. It is sitting still, and no proposed instrument
+        touches it.
+      </p>
+    </div>
+
+    <div class="col callout">
+      <p class="eyebrow">Result B — the finding that shapes the whole design</p>
+      <p class="finding">
+        US$8.96 M ÷ 2,670,790 devices = <strong style="color:var(--brass)">US$3.36 per device.</strong>
+        Nobody empties a drawer for three dollars.
+      </p>
+      <p style="color:var(--ink-soft); font-size:0.95rem">
+        After processing, consolidation and freight — conservatively 40% — the
+        material value alone supports a redemption ceiling of about NZ$3.36 per
+        phone. This is, we believe, the actual reason every pure-recycling scheme
+        fails to mobilise household hoards, and it is not something better
+        collection logistics can fix. Material recovery simply cannot generate a
+        payment large enough to change a household's behaviour.
+      </p>
+    </div>
+
+    <div class="col stack">
+      <p>
+        The reuse pathway can. A working second-hand handset sells in New Zealand
+        for NZ$80–250; net of refurbishment, testing and data sanitisation, a
+        conservative recovery is <strong>NZ$60 per device</strong> — roughly
+        eighteen times what the material is worth.
+      </p>
+      <p>
+        A scheme that treats every returned device identically is forced to price
+        at the lower ceiling, because it cannot tell the two apart at intake. It
+        therefore offers NZ$3, and mobilises nothing.
+        <strong>Differentiated redemption pricing is not a feature of this
+        proposal — it is the mechanism that makes it solvent.</strong> And it
+        produces the right environmental outcome as a side effect: because the
+        working device is worth more to the household, the price signal routes
+        functional devices into reuse without anyone having to sort, inspect or
+        enforce. The household does the triage, because it is paid to.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">04 — Three measurements, one conclusion</p>
+      <h2>Everything points the same direction: pay more for the working device</h2>
+    </div>
+
+    <div class="ratios">
+      <div class="ratio">
+        <div class="ratio-title">
+          <h3>Ore grade — why the drawer is worth assaying at all</h3>
+          <span class="mult">28× richer</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">End-of-life handsets</span>
+          <span class="bar-track"><span class="bar hi" style="width:96%"></span><span class="bar-val">141 g/t Au</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Typical gold ore</span>
+          <span class="bar-track"><span class="bar lo" style="width:3.4%"></span><span class="bar-val">5 g/t Au</span></span>
+        </div>
+      </div>
+
+      <div class="ratio">
+        <div class="ratio-title">
+          <h3>Supportable redemption price — why the split price is load-bearing</h3>
+          <span class="mult">18× higher</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Working device → reuse</span>
+          <span class="bar-track"><span class="bar hi" style="width:96%"></span><span class="bar-val">NZ$60</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Dead device → recovery</span>
+          <span class="bar-track"><span class="bar lo" style="width:5.4%"></span><span class="bar-val">NZ$3.36</span></span>
+        </div>
+      </div>
+
+      <div class="ratio">
+        <div class="ratio-title">
+          <h3>Avoided emissions — why reuse is the environmental case, not recycling</h3>
+          <span class="mult">28× greater</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Reuse leg</span>
+          <span class="bar-track"><span class="bar hi" style="width:96%"></span><span class="bar-val">36,000 t CO₂e</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Material recovery leg</span>
+          <span class="bar-track"><span class="bar lo" style="width:3.5%"></span><span class="bar-val">1,300 t CO₂e</span></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="col caption">
+      The economic ceiling and the carbon benefit are independent calculations
+      that happen to give the same instruction. That coincidence is what makes
+      reuse-first redemption pricing defensible rather than merely appealing.
+    </p>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">05 — Innovation highlights</p>
+      <h2>What is actually new here</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="idx">01</span>
+        <h3>A new asset class, not a new waste service</h3>
+        <p>Every existing intervention treats the material as a liability managed at cost. Classifying it as a reserve makes it an asset that can be measured, audited, financed and traded. That is a category change, not an improvement.</p>
+      </div>
+      <div class="card">
+        <span class="idx">02</span>
+        <h3>It borrows a standard that already has legal force in NZ</h3>
+        <p>JORC has been mandatory in NZX listing rules since 1992. The Resource/Reserve split and the Inferred → Measured confidence ladder transfer to a household stock almost unmodified — including the Competent Person requirement.</p>
+      </div>
+      <div class="card">
+        <span class="idx">03</span>
+        <h3>It raises its own capital instead of joining the queue</h3>
+        <p>The existing scheme has been designed and waiting for endorsement since 2023. A reserve-backed instrument raises capital from the value of the material itself and does not need an appropriation to begin.</p>
+      </div>
+      <div class="card">
+        <span class="idx">04</span>
+        <h3>It reaches the legacy stock, which nothing else does</h3>
+        <p>An advance fee has no claim on a device bought before the scheme existed. A redemption payment has no such limit — it is paid on presentation of the device, whenever it was purchased.</p>
+      </div>
+      <div class="card">
+        <span class="idx">05</span>
+        <h3>The pricing performs the sorting</h3>
+        <p>Conventional designs pay for inspection and triage at a facility. This one pays the household to do it at the point of return — and pays less in total for a better outcome.</p>
+      </div>
+      <div class="card">
+        <span class="idx">06</span>
+        <h3>It turns an admitted data gap into the asset</h3>
+        <p>The Ministry names missing data as a barrier. Here, closing that gap does not merely inform policy — it produces the certified reserve statement the financing depends on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">06 — Sustainability impact</p>
+      <h2>Where the benefit actually comes from</h2>
+    </div>
+
+    <div class="col stack">
+      <p>
+        The dominant environmental benefit is <strong>avoided manufacturing</strong>,
+        not avoided mining. Manufacture accounts for roughly 80% of a handset's
+        lifecycle emissions, conservatively 55 kg CO₂e per device.
+      </p>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Assumption</th><th class="n">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Hoarded stock</td><td class="n">2,670,790 devices</td></tr>
+          <tr><td>Share still functional and refurbishable</td><td class="n">35%</td></tr>
+          <tr><td>Devices routed to reuse</td><td class="n">934,777</td></tr>
+          <tr><td>Manufacturing emissions avoided per device</td><td class="n">55 kg CO₂e</td></tr>
+          <tr><td>Gross avoided emissions, 1:1 displacement</td><td class="n">51,400 t CO₂e</td></tr>
+          <tr><td>Displacement factor applied <span class="src">— refurbished sales do not displace new sales one-for-one</span></td><td class="n">0.7</td></tr>
+          <tr class="total"><td>Net avoided emissions</td><td class="n">≈ 36,000 t CO₂e</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col stack">
+      <p class="caption">
+        Roughly equivalent to taking 7,800 cars off New Zealand roads for a year.
+        The material-recovery leg — 64 kg of gold recovered rather than mined, at
+        about 20,000 kg CO₂e per kg of primary gold — avoids approximately
+        1,300 t CO₂e.
+      </p>
+
+      <h3 style="margin-top:16px">Beyond carbon</h3>
+      <p>
+        <strong>Toxicity.</strong> Lithium-ion cells sit in essentially every
+        hoarded phone and laptop, and are a documented and growing cause of fires
+        in collection vehicles and transfer stations as well as a leachate risk.
+        Mobilising the hoard through a controlled channel removes those cells from
+        the residual stream where they are most concentrated.
+      </p>
+      <p>
+        <strong>Resource sovereignty.</strong> The reuse leg does not export at
+        all. A refurbished device keeps its full material content inside New
+        Zealand and delivers its value domestically — every device diverted to
+        reuse is material that does not leave the country and does not have to be
+        bought back refined.
+      </p>
+      <p>
+        <strong>Equity.</strong> An advance recycling fee is a flat charge on a new
+        purchase, and is therefore regressive. A redemption payment on return is
+        progressive — worth proportionally more to lower-income households. For
+        New Zealand's dispersed rural population, where drop-off density is worst,
+        a payment large enough to justify the trip is the only instrument that
+        plausibly reaches them at all.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">07 — What we are asking for</p>
+      <h2>Three steps, none of which require new legislation</h2>
+      <p class="caption">
+        The proposal is deliberately structured so that the first step is cheap
+        and independently useful even if the rest is never adopted.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="idx">Ask 01</span>
+        <h3>Commission a national household stock survey</h3>
+        <p>
+          The Ministry for the Environment already names missing data as a barrier
+          in its own work programme. A statistically valid household panel — device
+          class, count, age, working condition — moves the estimate from
+          <em>Inferred</em> to <em>Indicated</em> and is worth having regardless of
+          what is done with it. This is the cheapest item here by an order of
+          magnitude.
+        </p>
+      </div>
+      <div class="card">
+        <span class="idx">Ask 02</span>
+        <h3>Refer an urban-mining annex to JORC</h3>
+        <p>
+          JORC is maintained by AusIMM, the AIG and the Minerals Council of
+          Australia, and is already binding in New Zealand through NZX listing
+          rules. An annex covering anthropogenic stocks would not disturb the
+          existing code and would give every jurisdiction a shared vocabulary for
+          reserves of this kind. A standard nobody adopts is just a document.
+        </p>
+      </div>
+      <div class="card">
+        <span class="idx">Ask 03</span>
+        <h3>Trial the split redemption price in one region</h3>
+        <p>
+          Before committing to a national figure, test price elasticity somewhere
+          bounded — a single territorial authority, one device class, twelve
+          months. The question to answer is narrow and empirical: at what payment
+          does a drawer actually open, and how does that differ for a device that
+          still powers on?
+        </p>
+      </div>
+    </div>
+
+    <div class="col callout verd">
+      <p class="eyebrow">Why this is worth doing even if the financing is rejected</p>
+      <p style="color:var(--ink-soft); font-size:0.95rem">
+        Ask 01 stands alone. New Zealand currently cannot say how much recoverable
+        material its households hold, which means it cannot size any intervention,
+        cannot set a target, and cannot measure whether a scheme worked. Closing
+        that gap is a prerequisite for every version of e-waste policy, including
+        the one already sitting on the table since 2023.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">08 — Limitations</p>
+      <h2>What would have to be true, and what could break</h2>
+      <p class="caption">
+        A reserve statement that does not declare its own confidence level is not
+        a reserve statement. These are the load-bearing uncertainties.
+      </p>
+    </div>
+
+    <div class="risks">
+      <div class="risk">
+        <b>The stock estimate is <em>Inferred</em> until surveyed</b>
+        <p>The 1.5 devices/household assumption comes from UK, US and European survey data, not New Zealand data. The Register's first task is to replace it with a domestic figure — and under JORC-UM the estimate carries that lower confidence label explicitly rather than being presented as fact.</p>
+      </div>
+      <div class="risk">
+        <b>The 35% refurbishable share is the single most sensitive input</b>
+        <p>Solvency depends on it, because the reuse leg subsidises the recovery leg. If the true figure is materially below 25%, the redemption prices must be revised downward.</p>
+      </div>
+      <div class="risk">
+        <b>Refurbishment capacity is a real constraint</b>
+        <p>New Zealand's existing refurbishment sector is small. Scaling it is a prerequisite, and it is slower to build than a collection network.</p>
+      </div>
+      <div class="risk">
+        <b>Commodity price exposure</b>
+        <p>The reserve is valued at spot. Forward sales hedge part of this by design, but not all of it.</p>
+      </div>
+      <div class="risk">
+        <b>Basel Convention compliance</b>
+        <p>The residual export leg is subject to transboundary movement controls currently under consultation in New Zealand, which may tighten. This affects the smaller of the two legs — and reinforces the case for prioritising domestic reuse.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="eyebrow">Sources</p>
+    <ol class="refs">
+      <li>Ministry for the Environment — <em>Waste and Resource Efficiency Work Programme 2024–2026</em>; <em>Transboundary movement control of all e-waste under the Basel Convention</em> (consultation).</li>
+      <li>TechCollect NZ — <em>E-Product Stewardship, Aotearoa New Zealand</em>.</li>
+      <li>RNZ — <em>Why we send our precious e-waste offshore</em>.</li>
+      <li>JORC — <em>The JORC Code, 2012 Edition</em>; AusIMM, <em>Codes and Standards</em> (NZX incorporation since 1992).</li>
+      <li>UNDP — <em>There is more gold in a tonne of phones than a tonne of gold ore</em>.</li>
+      <li>Material Focus (UK); SellCell / SellMobile <em>Electronics Hoarding Survey</em>, 2025.</li>
+      <li>Stats NZ — <em>2023 Census population, dwelling and housing highlights</em>; <em>National population estimates, 31 March 2026</em>.</li>
+      <li>Massey University — <em>Is Voluntary Product Stewardship for E-Waste Working in New Zealand? A Whangarei Case Study</em>.</li>
+      <li>Trading Economics — gold and copper spot prices, August 2026.</li>
+    </ol>
+    <p style="margin-top:10px">
+      All quantitative claims are shown with their inputs so they can be
+      independently checked, disputed or improved.
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>
