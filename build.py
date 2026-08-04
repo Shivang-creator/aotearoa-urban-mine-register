@@ -38,6 +38,38 @@ DRAWER = specks(scatter(58, 614, 200, 196, 50, 1.5, 2.5))
 ORE_5 = specks(scatter(5, 16, 16, 288, 148, 2.7, 2.7))
 PHONE_141 = specks(scatter(141, 16, 16, 288, 148, 2.7, 2.7))
 
+# ---- Fig 5 : sensitivity to the refurbishable share -----------------------
+# P(r) = r*v_work + (1-r)*v_dead, in NZD. Solved in sensitivity.wls; the bar
+# geometry is computed here so the chart cannot drift from the arithmetic.
+V_WORK, V_DEAD = 60.00, 3.3562777
+SHARES = [0, .10, .20, .25, .30, .35, .40, .50, .60]
+Y0, PLOT_H, AXIS_MAX = 232, 192, 40.0
+PX = PLOT_H / AXIS_MAX
+SLOT, BAR = 65.0, 40.0
+
+bars, ticks = [], []
+for i, r in enumerate(SHARES):
+    mat, reuse = (1 - r) * V_DEAD, r * V_WORK
+    x = 66 + i * SLOT + (SLOT - BAR) / 2
+    hm, hr = mat * PX, reuse * PX
+    hot = abs(r - .35) < 1e-9
+    bars.append(
+        f'<rect x="{x:.1f}" y="{Y0-hm:.1f}" width="{BAR}" height="{hm:.1f}" fill="var(--brass)"/>'
+        f'<rect x="{x:.1f}" y="{Y0-hm-hr:.1f}" width="{BAR}" height="{hr:.1f}" fill="var(--verd)"/>'
+        + (f'<rect x="{x-4:.1f}" y="{Y0-hm-hr-6:.1f}" width="{BAR+8}" height="{hm+hr+10:.1f}" '
+           f'fill="none" stroke="var(--ink)" stroke-width="1.4"/>' if hot else '')
+        + f'<text class="t-sm" x="{x+BAR/2:.1f}" y="{Y0+16}" text-anchor="middle">{int(r*100)}%</text>'
+        + f'<text class="t-sm" x="{x+BAR/2:.1f}" y="{Y0-hm-hr-11:.1f}" text-anchor="middle"'
+          f'{" font-weight=\'700\'" if hot else ""}>{mat+reuse:.0f}</text>'
+    )
+for v in (0, 10, 20, 30, 40):
+    y = Y0 - v * PX
+    ticks.append(
+        f'<line x1="66" y1="{y:.1f}" x2="650" y2="{y:.1f}" stroke="var(--rule)" stroke-width="1"/>'
+        f'<text class="t-sm" x="58" y="{y+4:.1f}" text-anchor="end">{v}</text>'
+    )
+SENS = "".join(ticks) + "".join(bars)
+
 # ---- rock strata hairlines for fig 1 --------------------------------------
 STRATA = "".join(
     f'<line x1="20" y1="{y}" x2="470" y2="{y}" class="strata-line"/>'
@@ -504,6 +536,50 @@ a:focus-visible {{ outline: 2px solid var(--verd); outline-offset: 3px; }}
        reuse-first pricing defensible rather than merely appealing.</p>
   </figcaption>
 </figure>
+
+<!-- ============ FIG 5 : sensitivity ============ -->
+<section>
+  <p class="tag">The number everything hangs on</p>
+  <h2>How much can the scheme actually afford to pay?</h2>
+  <div class="prose">
+    <p>The refurbishable share is the one input we cannot yet source from New Zealand
+       data, and the whole scheme rests on it. So rather than assert 35% and move on,
+       here is what every value of it implies.</p>
+  </div>
+</section>
+
+<figure>
+  <div class="frame">
+    <svg viewBox="0 0 680 268" role="img" aria-label="Stacked columns showing the maximum average redemption price in New Zealand dollars against the refurbishable share, from 0 to 60 percent. The material contribution stays near 3 dollars at every level while the reuse contribution rises from zero to 36 dollars. The 35 percent column, at 23 dollars, is highlighted.">
+      <text class="t-lab" x="8" y="16">NZ$ per device returned</text>
+      {SENS}
+      <text class="t-lab" x="66" y="264">Share of returned devices that still work →</text>
+      <rect x="486" y="8" width="11" height="11" fill="var(--verd)"/>
+      <text class="t-sm" x="503" y="18">from reuse</text>
+      <rect x="586" y="8" width="11" height="11" fill="var(--brass)"/>
+      <text class="t-sm" x="603" y="18">from metal</text>
+    </svg>
+  </div>
+  <figcaption>
+    <span class="n">Fig. 5</span>
+    <p>Computed in Wolfram Language (<code>sensitivity.wls</code>). The brass sliver is
+       the metal. It never grows, at any share.</p>
+  </figcaption>
+</figure>
+
+<section>
+  <div class="prose">
+    <p>At the assumed 35% share the reserve supports an average redemption of about
+       <strong>NZ$23 per device</strong> — of which the metal contributes NZ$2.18 and
+       reuse contributes NZ$21. Inverting the curve gives the planning numbers directly:
+       paying an average of <strong>NZ$20 needs a 29% share; NZ$25 needs 38%</strong>,
+       which is above what we assumed.</p>
+    <p>That last figure is the useful one, because it turns the proposal's weakest
+       assumption into a specific, falsifiable target for the regional trial in Ask 03.
+       If a trial returns a share below roughly 21%, the scheme cannot support even
+       NZ$15 per device and the design has to change rather than be re-costed.</p>
+  </div>
+</section>
 
 <!-- ============ ASKS ============ -->
 <section>

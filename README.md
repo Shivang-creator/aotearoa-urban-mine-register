@@ -29,14 +29,33 @@ to be split: roughly **NZ$60 for a device that still powers on, NZ$3 for one tha
 doesn't**. Reuse supports an 18× higher payment and avoids 28× more carbon than
 material recovery. The household performs the triage because it is paid to.
 
+## The number everything hangs on
+
+The refurbishable share is the one input with no New Zealand data behind it, so
+the model is solved across its whole range rather than asserted at one value:
+
+| Refurbishable share | Max average redemption | of which, from metal |
+|---|---|---|
+| 20% | NZ$14.69 | NZ$2.69 |
+| **35%** *(assumed)* | **NZ$23.18** | NZ$2.18 |
+| 50% | NZ$31.68 | NZ$1.68 |
+
+The metal contribution never grows. Inverted: a NZ$25 average redemption needs a
+**38.2%** share — above what this proposal assumes. That is a falsifiable target
+for a regional trial, not a rhetorical hedge.
+
 ## Reproducing the numbers
 
-Every quantitative claim is computed in [`verify.py`](verify.py) from stated
-inputs, with sources given in the proposal.
+Every quantitative claim is computed from stated inputs, twice and independently:
 
 ```
-python3 verify.py
+python3 verify.py                        # the assay and carbon analysis
+wolframscript -file sensitivity.wls      # + symbolic sensitivity, unit-checked
 ```
+
+The Wolfram script does the troy-ounce conversion through its own unit system
+rather than a hardcoded constant, and solves the redemption curve symbolically.
+Both agree to the cent.
 
 ## Contents
 
@@ -45,6 +64,8 @@ python3 verify.py
 | [`index.html`](index.html) | The proposal as a web page |
 | [`PROPOSAL.md`](PROPOSAL.md) | The same proposal in the five-section submission format |
 | [`verify.py`](verify.py) | Reproduces every figure from stated inputs |
+| [`sensitivity.wls`](sensitivity.wls) | Wolfram Language: independent verification + the sensitivity solve |
+| [`build.py`](build.py) | Generates the illustrations (seeded scatter — the speck counts are the real counts) |
 
 ## Status
 

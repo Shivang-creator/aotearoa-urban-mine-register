@@ -305,6 +305,60 @@ spot, and **debt raised against the reserve statement**. Both are ordinary
 instruments. What has been missing is not the instrument but the certified
 reserve to apply it to.
 
+### 3.5 Sensitivity: what the scheme can actually afford to pay
+
+The refurbishable share is the one input that cannot yet be sourced from New
+Zealand data, and the entire design rests on it. Rather than assert 35% and move
+on, the model is solved across its whole range.
+
+Let *r* be the share of returned devices that still function. The maximum average
+redemption the reserve can support is
+
+> **P(r) = r · v_w + (1 − r) · v_d**,  where v_w = NZ$60 and v_d = NZ$3.36
+
+| Refurbishable share *r* | Max average redemption | of which, from metal |
+|---|---|---|
+| 0% | NZ$3.36 | NZ$3.36 |
+| 10% | NZ$9.02 | NZ$3.02 |
+| 20% | NZ$14.69 | NZ$2.69 |
+| **25%** *(claimed floor)* | **NZ$17.52** | NZ$2.52 |
+| 30% | NZ$20.35 | NZ$2.35 |
+| **35%** *(assumed)* | **NZ$23.18** | NZ$2.18 |
+| 40% | NZ$26.01 | NZ$2.01 |
+| 50% | NZ$31.68 | NZ$1.68 |
+| 60% | NZ$37.34 | NZ$1.34 |
+
+The metal contribution never grows. It is NZ$3.36 at best, and it *falls* as the
+share rises, because a device routed to reuse does not have its material
+recovered in the same period. **Essentially the entire payment capacity comes
+from reuse, at every value of *r*.**
+
+Inverting P(r) gives the planning numbers directly:
+
+| Target average redemption | Refurbishable share required |
+|---|---|
+| NZ$10 | 11.7% |
+| NZ$15 | 20.6% |
+| NZ$20 | 29.4% |
+| NZ$25 | **38.2%** |
+| NZ$30 | 47.0% |
+| NZ$40 | 64.7% |
+
+Two consequences worth stating plainly. First, a NZ$25 average redemption
+requires a 38.2% share — **above the 35% this proposal assumes**. The assumption
+does not cover that price point, and a business case built on it should not claim
+otherwise. Second, below roughly a 21% share the scheme cannot support even NZ$15
+per device, at which point the design must change rather than simply be re-costed.
+
+This converts the proposal's weakest assumption into a specific, falsifiable
+target for the regional trial proposed in Section 6 — which is the honest way to
+carry an assumption of this weight.
+
+*Every figure in this document, including this section, was computed and verified
+independently in Wolfram Language. The script is published as `sensitivity.wls`
+and reproduces the assay, the pathway ceilings, the sensitivity curve and the
+carbon analysis from the stated inputs.*
+
 ---
 
 ## 4. Innovation Highlights
@@ -426,9 +480,10 @@ all.
   under JORC-UM the estimate is explicitly labelled with that lower confidence
   rather than presented as fact.
 - **The 35% refurbishable share is the single most sensitive input.** The scheme's
-  solvency depends on it, because the reuse leg subsidises the recovery leg. If
-  the true figure is materially below 25%, the redemption prices must be revised
-  downward.
+  solvency depends on it, because the reuse leg subsidises the recovery leg.
+  Section 3.5 quantifies this exactly: the assumption supports an average
+  redemption of NZ$23.18, a NZ$25 average would require 38.2% — more than we
+  assume — and below roughly 21% the scheme cannot support even NZ$15 per device.
 - **Refurbishment capacity is a real constraint.** New Zealand's existing
   refurbishment sector is small. Scaling it is a prerequisite, and is a slower
   process than building collection points.
