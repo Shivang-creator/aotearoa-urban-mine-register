@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 667" width="1000" height="667"><style>
+.au{fill:#C89A3A} .rock{fill:#DCE1DE}
+.strata-line{stroke:#C4CCC9;stroke-width:1;opacity:.55}
+.stroke{fill:none;stroke:#47514F;stroke-width:1.6;stroke-linejoin:round}
+.stroke-t{fill:none;stroke:#737E7C;stroke-width:1.1}
+.fill-paper{fill:#F5F7F5} .fill-ground{fill:#E9ECEA}
+.t-lab{font-family:Menlo, Courier, monospace;font-size:11px;letter-spacing:1.3px;fill:#737E7C}
+.t-big{font-family:Georgia, serif;font-size:27px;font-weight:600;fill:#191E1F}
+.t-sm{font-family:Menlo, Courier, monospace;font-size:11.5px;fill:#47514F}
+.t-bd{font-family:Helvetica, Arial, sans-serif;font-size:12.5px;fill:#191E1F}
+.t-bd-b{font-family:Helvetica, Arial, sans-serif;font-size:12.5px;font-weight:700;fill:#191E1F}
+</style><rect width="1000" height="667" fill="#F5F7F5"/>
+<text x="46" y="74" style="font-family:Georgia, serif;font-size:52px;font-weight:600;fill:#191E1F">Aotearoa Urban Mine Register</text>
+<text x="46" y="118" style="font-family:Georgia, serif;font-size:25px;fill:#47514F">New Zealand's next mine is the one already sitting in its drawers.</text>
+<text x="46" y="163" style="font-family:Menlo, Courier, monospace;font-size:15px;letter-spacing:1.6px;fill:#8F6614">&lt;2% RECYCLED &#183; ONLY OECD COUNTRY WITH NO NATIONAL SCHEME &#183; 454 TONNES IN DRAWERS</text>
+<line x1="46" y1="184" x2="954" y2="184" stroke="#C4CCC9" stroke-width="1"/>
+<g transform="translate(0,187)">
+      
+      <rect x="0" y="300" width="1000" height="180" class="rock"/>
+      <line x1="20" y1="338" x2="470" y2="338" class="strata-line"/><line x1="20" y1="372" x2="470" y2="372" class="strata-line"/><line x1="20" y1="406" x2="470" y2="406" class="strata-line"/><line x1="20" y1="440" x2="470" y2="440" class="strata-line"/>
+      <line x1="0" y1="300" x2="1000" y2="300" stroke="#47514F" stroke-width="1.6"/>
+
+      
+      <path d="M 194 300 L 220 170 M 264 300 L 238 170 M 203 256 L 255 256 M 211 213 L 247 213" class="stroke"/>
+      <rect x="213" y="155" width="32" height="15" class="fill-paper stroke"/>
+      <circle cx="229" cy="146" r="9" class="stroke"/>
+      <rect x="206" y="300" width="46" height="168" class="fill-ground"/>
+      <line x1="206" y1="300" x2="206" y2="468" class="stroke-t"/>
+      <line x1="252" y1="300" x2="252" y2="468" class="stroke-t"/>
+      <circle cx="393.8" cy="386.7" r="2.10" class="au"/><circle cx="149.8" cy="398.9" r="2.38" class="au"/><circle cx="321.4" cy="440.8" r="1.55" class="au"/><circle cx="85.0" cy="408.6" r="2.10" class="au"/><circle cx="154.9" cy="342.5" r="2.41" class="au"/><circle cx="83.3" cy="418.2" r="2.41" class="au"/><circle cx="111.6" cy="435.7" r="1.71" class="au"/><circle cx="170.6" cy="415.1" r="1.93" class="au"/><circle cx="129.4" cy="423.1" r="2.44" class="au"/><circle cx="150.4" cy="406.6" r="1.88" class="au"/><circle cx="363.6" cy="368.6" r="2.00" class="au"/><circle cx="107.5" cy="360.7" r="1.68" class="au"/><circle cx="100.0" cy="393.5" r="2.11" class="au"/>
+      <text x="40" y="132" class="t-lab">CONVENTIONAL ORE BODY</text>
+      <text x="40" y="106" class="t-big">5 g/t</text>
+      <text x="40" y="152" class="t-sm">13 specks shown, to scale</text>
+
+      
+      <path d="M 600 300 L 600 168 L 748 84 L 896 168 L 896 300" class="fill-paper stroke"/>
+      
+      <rect x="660" y="182" width="196" height="118" class="fill-ground stroke"/>
+      
+      <rect x="666" y="188" width="184" height="58" class="fill-paper stroke"/>
+      <circle cx="837.7" cy="226.6" r="1.90" class="au"/><circle cx="820.0" cy="245.5" r="2.30" class="au"/><circle cx="698.9" cy="216.3" r="2.08" class="au"/><circle cx="674.6" cy="195.5" r="1.63" class="au"/><circle cx="825.8" cy="214.3" r="2.19" class="au"/><circle cx="720.5" cy="242.5" r="1.72" class="au"/><circle cx="828.4" cy="224.3" r="2.27" class="au"/><circle cx="669.8" cy="200.9" r="1.67" class="au"/><circle cx="681.1" cy="200.6" r="1.63" class="au"/><circle cx="803.7" cy="218.7" r="1.77" class="au"/><circle cx="768.0" cy="242.3" r="2.30" class="au"/><circle cx="693.7" cy="243.3" r="2.42" class="au"/><circle cx="707.8" cy="230.7" r="1.83" class="au"/><circle cx="820.8" cy="234.8" r="2.19" class="au"/><circle cx="827.2" cy="238.7" r="2.06" class="au"/><circle cx="746.6" cy="244.2" r="1.79" class="au"/><circle cx="732.7" cy="226.3" r="1.96" class="au"/><circle cx="724.6" cy="216.7" r="1.82" class="au"/><circle cx="742.2" cy="234.0" r="1.91" class="au"/><circle cx="756.4" cy="206.1" r="1.81" class="au"/><circle cx="691.6" cy="214.8" r="1.67" class="au"/><circle cx="685.1" cy="244.6" r="2.21" class="au"/><circle cx="824.1" cy="202.1" r="2.22" class="au"/><circle cx="681.0" cy="234.2" r="1.51" class="au"/><circle cx="834.0" cy="216.5" r="2.48" class="au"/><circle cx="755.0" cy="240.9" r="1.68" class="au"/><circle cx="799.7" cy="245.7" r="2.46" class="au"/><circle cx="737.2" cy="219.5" r="2.01" class="au"/><circle cx="677.5" cy="241.7" r="2.17" class="au"/><circle cx="804.4" cy="229.2" r="1.83" class="au"/><circle cx="725.2" cy="202.4" r="1.84" class="au"/><circle cx="791.9" cy="224.2" r="1.86" class="au"/><circle cx="841.3" cy="202.5" r="1.90" class="au"/><circle cx="767.0" cy="213.7" r="2.38" class="au"/><circle cx="831.8" cy="196.8" r="2.31" class="au"/><circle cx="815.1" cy="229.6" r="1.76" class="au"/><circle cx="764.6" cy="222.0" r="1.72" class="au"/><circle cx="725.4" cy="210.3" r="1.82" class="au"/><circle cx="805.2" cy="237.8" r="1.69" class="au"/><circle cx="784.5" cy="202.3" r="2.33" class="au"/><circle cx="842.4" cy="219.6" r="2.26" class="au"/><circle cx="772.8" cy="201.2" r="2.14" class="au"/><circle cx="845.2" cy="238.9" r="2.23" class="au"/><circle cx="774.3" cy="218.8" r="2.03" class="au"/><circle cx="742.9" cy="221.6" r="1.66" class="au"/><circle cx="708.2" cy="194.7" r="1.66" class="au"/><circle cx="842.9" cy="209.3" r="2.13" class="au"/><circle cx="768.8" cy="194.7" r="2.42" class="au"/><circle cx="685.9" cy="219.9" r="1.64" class="au"/><circle cx="799.4" cy="224.2" r="1.53" class="au"/><circle cx="737.5" cy="244.2" r="1.83" class="au"/><circle cx="688.9" cy="207.4" r="2.11" class="au"/><circle cx="699.7" cy="210.0" r="1.89" class="au"/><circle cx="781.4" cy="229.9" r="2.44" class="au"/><circle cx="712.9" cy="207.5" r="2.38" class="au"/><circle cx="763.2" cy="229.0" r="1.80" class="au"/><circle cx="801.8" cy="200.7" r="2.31" class="au"/><circle cx="807.2" cy="211.5" r="2.27" class="au"/>
+      
+      <rect x="666" y="252" width="184" height="20" class="fill-paper stroke-t"/>
+      <rect x="666" y="278" width="184" height="18" class="fill-paper stroke-t"/>
+      <line x1="742" y1="262" x2="774" y2="262" class="stroke-t"/>
+      <line x1="742" y1="287" x2="774" y2="287" class="stroke-t"/>
+
+      <text x="600" y="60" class="t-big">141 g/t</text>
+      <text x="722" y="60" class="t-lab">THE SAME METAL</text>
+      <text x="722" y="44" class="t-lab">28× THE GRADE</text>
+      <text x="424" y="206" class="t-lab">ONE OPEN DRAWER</text>
+      <path d="M 556 202 L 596 202" class="stroke-t"/>
+
+      <text x="470" y="292" class="t-lab" text-anchor="middle">SURFACE</text>
+    </g></svg>

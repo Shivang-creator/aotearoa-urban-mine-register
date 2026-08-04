@@ -32,7 +32,7 @@ def specks(pts):
 # ---- Fig 1 : cross-section -------------------------------------------------
 in_shaft = lambda x, y: 200 < x < 258
 ORE_1 = specks(scatter(13, 60, 330, 350, 120, 1.5, 2.5, in_shaft))
-DRAWER = specks(scatter(58, 614, 200, 196, 50, 1.5, 2.5))
+DRAWER = specks(scatter(58, 668, 194, 178, 52, 1.5, 2.5))
 
 # ---- Fig 2 : grade at equal area ------------------------------------------
 ORE_5 = specks(scatter(5, 16, 16, 288, 148, 2.7, 2.7))
@@ -261,9 +261,9 @@ a:focus-visible {{ outline: 2px solid var(--verd); outline-offset: 3px; }}
       <line x1="0" y1="300" x2="1000" y2="300" stroke="var(--ink-2)" stroke-width="1.6"/>
 
       <!-- ---- LEFT: the conventional mine ---- -->
-      <path d="M 229 300 L 196 176 M 229 300 L 262 176 M 205 220 L 253 220 M 199 198 L 259 198" class="stroke"/>
-      <rect x="196" y="160" width="66" height="17" class="fill-paper stroke"/>
-      <circle cx="229" cy="150" r="8" class="stroke"/>
+      <path d="M 194 300 L 220 170 M 264 300 L 238 170 M 203 256 L 255 256 M 211 213 L 247 213" class="stroke"/>
+      <rect x="213" y="155" width="32" height="15" class="fill-paper stroke"/>
+      <circle cx="229" cy="146" r="9" class="stroke"/>
       <rect x="206" y="300" width="46" height="168" class="fill-ground"/>
       <line x1="206" y1="300" x2="206" y2="468" class="stroke-t"/>
       <line x1="252" y1="300" x2="252" y2="468" class="stroke-t"/>
@@ -276,19 +276,22 @@ a:focus-visible {{ outline: 2px solid var(--verd); outline-offset: 3px; }}
       <path d="M 600 300 L 600 168 L 748 84 L 896 168 L 896 300" class="fill-paper stroke"/>
       <!-- chest of drawers -->
       <rect x="660" y="182" width="196" height="118" class="fill-ground stroke"/>
-      <line x1="660" y1="264" x2="856" y2="264" class="stroke-t"/>
-      <line x1="660" y1="292" x2="856" y2="292" class="stroke-t"/>
-      <line x1="742" y1="278" x2="774" y2="278" class="stroke-t"/>
-      <!-- the open drawer, pulled forward -->
-      <path d="M 604 192 L 604 258 L 866 258 L 866 192" class="fill-paper stroke"/>
-      <line x1="604" y1="192" x2="866" y2="192" class="stroke-t"/>
+      <!-- top drawer standing open, full of metal -->
+      <rect x="666" y="188" width="184" height="58" class="fill-paper stroke"/>
       {DRAWER}
+      <!-- the two closed drawers below it -->
+      <rect x="666" y="252" width="184" height="20" class="fill-paper stroke-t"/>
+      <rect x="666" y="278" width="184" height="18" class="fill-paper stroke-t"/>
+      <line x1="742" y1="262" x2="774" y2="262" class="stroke-t"/>
+      <line x1="742" y1="287" x2="774" y2="287" class="stroke-t"/>
+
       <text x="600" y="60" class="t-big">141 g/t</text>
       <text x="722" y="60" class="t-lab">The same metal</text>
       <text x="722" y="44" class="t-lab">28× the grade</text>
+      <text x="424" y="206" class="t-lab">One open drawer</text>
+      <path d="M 556 202 L 596 202" class="stroke-t"/>
 
-      <!-- ground label -->
-      <text x="940" y="292" class="t-lab" text-anchor="end">Surface</text>
+      <text x="470" y="292" class="t-lab" text-anchor="middle">Surface</text>
     </svg>
   </div>
   <figcaption>

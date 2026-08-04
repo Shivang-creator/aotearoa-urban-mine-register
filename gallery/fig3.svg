@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300"><style>
+.au{fill:#C89A3A} .rock{fill:#DCE1DE}
+.strata-line{stroke:#C4CCC9;stroke-width:1;opacity:.55}
+.stroke{fill:none;stroke:#47514F;stroke-width:1.6;stroke-linejoin:round}
+.stroke-t{fill:none;stroke:#737E7C;stroke-width:1.1}
+.fill-paper{fill:#F5F7F5} .fill-ground{fill:#E9ECEA}
+.t-lab{font-family:Menlo, Courier, monospace;font-size:11px;letter-spacing:1.3px;fill:#737E7C}
+.t-big{font-family:Georgia, serif;font-size:27px;font-weight:600;fill:#191E1F}
+.t-sm{font-family:Menlo, Courier, monospace;font-size:11.5px;fill:#47514F}
+.t-bd{font-family:Helvetica, Arial, sans-serif;font-size:12.5px;fill:#191E1F}
+.t-bd-b{font-family:Helvetica, Arial, sans-serif;font-size:12.5px;font-weight:700;fill:#191E1F}
+</style><rect x="0" y="0" width="1000" height="300" fill="#F5F7F5"/>
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#737E7C"/>
+        </marker>
+        <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#2A6459"/>
+        </marker>
+      </defs>
+
+      <g class="t-lab">
+        <text x="20" y="24">01 — Measure</text><text x="265" y="24">02 — Certify</text>
+        <text x="510" y="24">03 — Finance</text><text x="755" y="24">04 — Mobilise</text>
+      </g>
+
+      
+      <rect x="20" y="40" width="200" height="128" class="fill-paper" stroke="#C4CCC9"/>
+      <text class="t-bd" x="34" y="64">Sales &amp; import history</text>
+      <text class="t-bd" x="34" y="88">Household survey panel</text>
+      <text class="t-bd" x="34" y="112">Material composition</text>
+      <text class="t-bd" x="34" y="128">database</text>
+      <line x1="34" y1="140" x2="206" y2="140" stroke="#C4CCC9"/>
+      <text class="t-bd-b" x="34" y="158">National stock estimate</text>
+
+      
+      <rect x="265" y="40" width="200" height="128" class="fill-paper" stroke="#C4CCC9"/>
+      <text class="t-bd-b" x="279" y="64">Urban Resource</text>
+      <text class="t-sm" x="279" y="80">Inferred → Measured</text>
+      <text class="t-bd-b" x="279" y="106">Urban Reserve</text>
+      <text class="t-sm" x="279" y="122">Probable → Proven</text>
+      <line x1="279" y1="134" x2="451" y2="134" stroke="#C4CCC9"/>
+      <text class="t-sm" x="279" y="152">Signed by a</text>
+      <text class="t-sm" x="279" y="164">Competent Person</text>
+
+      
+      <rect x="510" y="40" width="200" height="128" class="fill-paper" stroke="#C4CCC9"/>
+      <text class="t-bd" x="524" y="64">Forward sale of</text>
+      <text class="t-bd" x="524" y="80">certified tonnage</text>
+      <text class="t-bd" x="524" y="106">Debt against reserve</text>
+      <line x1="524" y1="126" x2="696" y2="126" stroke="#C4CCC9"/>
+      <text class="t-bd-b" x="524" y="148">Redemption Fund</text>
+      <text class="t-sm" x="524" y="162">self-capitalising</text>
+
+      
+      <rect x="755" y="40" width="200" height="34" class="fill-paper" stroke="#C4CCC9"/>
+      <text class="t-bd" x="769" y="62">Does it power on?</text>
+
+      <rect x="755" y="86" width="200" height="46" fill="#D6E7E2" stroke="#2A6459"/>
+      <text class="t-sm" x="769" y="104" fill="#2A6459" font-weight="700">YES</text>
+      <text class="t-bd-b" x="812" y="104">NZ$60</text>
+      <text class="t-sm" x="769" y="122">→ refurbish &amp; resell</text>
+
+      <rect x="755" y="144" width="200" height="46" fill="#F0E4C6" stroke="#8F6614"/>
+      <text class="t-sm" x="769" y="162" fill="#8F6614" font-weight="700">NO</text>
+      <text class="t-bd-b" x="812" y="162">NZ$3</text>
+      <text class="t-sm" x="769" y="180">→ material recovery</text>
+
+      <g stroke="#737E7C" stroke-width="1.4" marker-end="url(#a)">
+        <line x1="224" y1="104" x2="259" y2="104"/>
+        <line x1="469" y1="104" x2="504" y2="104"/>
+        <line x1="714" y1="57" x2="749" y2="57"/>
+      </g>
+
+      <path d="M 855 196 L 855 236 L 610 236 L 610 174" stroke="#2A6459" stroke-width="1.4"
+            fill="none" stroke-dasharray="4 4" marker-end="url(#av)"/>
+      <text class="t-sm" x="622" y="230" fill="#2A6459">revenue from both legs returns to the fund</text>
+
+      <path d="M 790 196 L 790 272 L 120 272 L 120 176" stroke="#737E7C" stroke-width="1"
+            fill="none" stroke-dasharray="3 5" marker-end="url(#a)"/>
+      <text class="t-sm" x="132" y="266">returned devices are written back — the estimate improves with use</text>
+    </svg>
