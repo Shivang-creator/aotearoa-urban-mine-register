@@ -266,7 +266,7 @@ US$8.96 M  ÷  2,670,790 devices  =  US$3.36 per device
 ```
 
 After processing, consolidation and freight — conservatively 40% — the material
-value alone supports a redemption ceiling of roughly **US$2.00, about NZ$3.36 per
+value alone supports a redemption ceiling of roughly **US$2.01, about NZ$3.36 per
 phone.**
 
 **Nobody empties a drawer for three dollars.**
@@ -282,7 +282,7 @@ conservative net recovery is **NZ$60 (US$36) per device.**
 
 | Pathway | Net value per device | Supportable redemption price |
 |---|---|---|
-| Material recovery (dead device) | US$3.36 | ~NZ$3.36 |
+| Material recovery (dead device) | US$2.01 | ~NZ$3.36 |
 | Reuse / refurbishment (working device) | US$36.00 | ~NZ$50–60 |
 
 **The reuse pathway supports a redemption price roughly 18× higher.**
